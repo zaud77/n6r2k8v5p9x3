@@ -36,6 +36,16 @@ run-name: 6.6.30 · SM8750 · ${{ inputs.device_serial }} · ${{ inputs.build_re
         description: Unicode 修复
         type: boolean
         default: true
+      memcmp_enable:
+        description: 内存比较优化
+        type: boolean
+        required: false
+        default: false
+      s2idle_enable:
+        description: 休眠唤醒优化
+        type: boolean
+        required: false
+        default: false
       adios_enable:
         description: ADIOS
         type: boolean
@@ -108,6 +118,8 @@ jobs:
         susfs_enable: ${{ inputs.susfs_enable }}
         lz4_enable: ${{ inputs.lz4_enable }}
         unicode_enable: ${{ inputs.unicode_enable }}
+        memcmp_enable: ${{ inputs.memcmp_enable }}
+        s2idle_enable: ${{ inputs.s2idle_enable }}
         adios_enable: ${{ inputs.adios_enable }}
         baseband_guard: ${{ inputs.baseband_guard }}
         zram_default_algorithm: ${{ inputs.zram_default_algorithm }}
