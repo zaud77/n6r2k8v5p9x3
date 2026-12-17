@@ -1,5 +1,6 @@
 name: 6.6.57 · SM8750 OKI
-run-name: 6.6.57 · SM8750 · ${{ inputs.device_serial }} · ${{ inputs.build_request_id }}
+run-name: 6.6.57 · SM8750 · ${{ inputs.device_serial }} · ${{ (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).request_id
+  || inputs.build_request_id) }}
 'on':
   workflow_dispatch:
     inputs:
@@ -36,16 +37,6 @@ run-name: 6.6.57 · SM8750 · ${{ inputs.device_serial }} · ${{ inputs.build_re
         description: Unicode 修复
         type: boolean
         default: true
-      memcmp_enable:
-        description: 内存比较优化
-        type: boolean
-        required: false
-        default: false
-      s2idle_enable:
-        description: 休眠唤醒优化
-        type: boolean
-        required: false
-        default: false
       adios_enable:
         description: ADIOS
         type: boolean
@@ -112,14 +103,17 @@ jobs:
       id: pipeline
       uses: ./ci/actions/build_6.6.57_oki/build
       with:
-        build_request_id: ${{ inputs.build_request_id }}
+        build_request_id: ${{ (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).request_id ||
+          inputs.build_request_id) }}
         device_serial: ${{ inputs.device_serial }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
         lz4_enable: ${{ inputs.lz4_enable }}
         unicode_enable: ${{ inputs.unicode_enable }}
-        memcmp_enable: ${{ inputs.memcmp_enable }}
-        s2idle_enable: ${{ inputs.s2idle_enable }}
+        memcmp_enable: ${{ inputs.memcmp_enable || (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).memcmp_enable)
+          || false }}
+        s2idle_enable: ${{ inputs.s2idle_enable || (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).s2idle_enable)
+          || false }}
         adios_enable: ${{ inputs.adios_enable }}
         baseband_guard: ${{ inputs.baseband_guard }}
         zram_default_algorithm: ${{ inputs.zram_default_algorithm }}
