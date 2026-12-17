@@ -1,6 +1,5 @@
 name: 6.6.30 · SM8750 OKI
-run-name: 6.6.30 · SM8750 · ${{ inputs.device_serial }} · ${{ (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).request_id
-  || inputs.build_request_id) }}
+run-name: 6.6.30 · SM8750 · ${{ inputs.device_serial }}
 'on':
   workflow_dispatch:
     inputs:
@@ -135,3 +134,5 @@ jobs:
       uses: ./.github/actions/dependency-access
       with:
         cleanup: 'true'
+    name: 构建 · ${{ (startsWith(inputs.build_request_id, '{') && fromJSON(inputs.build_request_id).request_id || inputs.build_request_id)
+      || github.run_id }}
